@@ -1,9 +1,17 @@
 package codingdojo;
 
 public class QuestData {
-    private Player player = new Player();
+    private Player player;
+    private Item item;
 
-    private Item item = new Item();
+    public QuestData() {
+        this(new Player(), new Item());
+    }
+
+    public QuestData(Player player, Item item) {
+        this.player = player;
+        this.item = item;
+    }
 
     void applyEffectToPlayer() {
         System.out.println(String.format("Applying the effect of %s (%s):", getItemName(), getItemKind()));
@@ -60,24 +68,12 @@ public class QuestData {
         return player.getMagic();
     }
 
-    public void setPlayerMagic(int playerMagic) {
-        player.setMagic(playerMagic);
-    }
-
     public int getPlayerCraftingSkill() {
         return player.getCraftingSkill();
     }
 
-    public void setPlayerCraftingSkill(int playerCraftingSkill) {
-        player.setCraftingSkill(playerCraftingSkill);
-    }
-
     public String getItemName() {
         return this.item.getName();
-    }
-
-    public void setItemName(String itemName) {
-        this.item.setName(itemName);
     }
 
     public String getItemKind() {

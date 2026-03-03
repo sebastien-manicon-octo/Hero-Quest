@@ -11,15 +11,19 @@ public class HeroQuestTest {
 
     @BeforeEach
     void SetUp() {
-        questData = new QuestData();
-        questData.setPlayerName("Conan");
-        questData.setPlayerHealth(100);
-        questData.setPlayerStrength(20);
-        questData.setPlayerMagic(10);
-        questData.setPlayerCraftingSkill(10);
-        questData.setItemName("Amulet of Strength");
-        questData.setItemKind("Strength");
-        questData.setItemPower(10);
+        Player player = new Player();
+        player.setName("Conan");
+        player.setHealth(100);
+        player.setStrength(20);
+        player.setMagic(10);
+        player.setCraftingSkill(10);
+
+        Item item = new Item();
+        item.setName("Amulet of Strength");
+        item.setKind("Strength");
+        item.setPower(10);
+
+        questData = new QuestData(player, item);
     }
 
     @Test

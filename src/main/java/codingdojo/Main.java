@@ -9,15 +9,19 @@ import static codingdojo.HeroQuest.playerToString;
 public class Main {
 
     public static void main(String[] args) {
-        QuestData questData = new QuestData();
-        questData.setPlayerName("Conan");
-        questData.setPlayerHealth(100);
-        questData.setPlayerStrength(20);
-        questData.setPlayerMagic(10);
-        questData.setPlayerCraftingSkill(10);
-        questData.setItemName("Amulet of Strength");
-        questData.setItemKind("Strength");
-        questData.setItemPower(10);
+        Player player = new Player();
+        player.setName("Conan");
+        player.setHealth(100);
+        player.setStrength(20);
+        player.setMagic(10);
+        player.setCraftingSkill(10);
+
+        Item item = new Item();
+        item.setName("Amulet of Strength");
+        item.setKind("Strength");
+        item.setPower(10);
+
+        QuestData questData = new QuestData(player, item);
 
         String result = playerToString(questData.getPlayerName(),
                 questData.getPlayerHealth(), questData.getPlayerStrength(), questData.getPlayerMagic(), questData.getPlayerCraftingSkill());
