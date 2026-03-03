@@ -1,5 +1,7 @@
 package codingdojo;
 
+import java.util.Objects;
+
 public class Player {
     private String name;
     private int health;
@@ -45,5 +47,25 @@ public class Player {
 
     public int getCraftingSkill() {
         return craftingSkill;
+    }
+
+    boolean fallsDown() {
+        if (strength < 5) {
+            this.health = health - 10;
+            return true;
+        }
+        return false;
+    }
+
+    void applyEffect(Item item) {
+        if (Objects.equals(item.getKind(), "Health")) {
+            setHealth(getHealth() + item.getPower());
+        } else if (Objects.equals(item.getKind(), "Strength")) {
+            setStrength(getStrength() + item.getPower());
+        } else if (Objects.equals(item.getKind(), "Magic")) {
+            setMagic(getMagic() + item.getPower());
+        } else {
+            // ignore unknown item kind
+        }
     }
 }

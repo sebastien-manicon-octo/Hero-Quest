@@ -2,9 +2,21 @@ package codingdojo;
 
 public class QuestData {
     private Player player = new Player();
-    private String playerName;
 
     private Item item = new Item();
+
+    void applyEffectToPlayer() {
+        System.out.println(String.format("Applying the effect of %s (%s):", getItemName(), getItemKind()));
+
+        player.applyEffect(item);
+    }
+
+    void fallsDownPlayer() {
+        System.out.println("Player drops off a cliff.");
+        if(player.fallsDown()) {
+            System.out.println("Player's strength is too small. Health decreases by 10.");
+        }
+    }
 
     void repairItem() {
         System.out.println("Using the repair skill to fix the item:");
@@ -21,12 +33,11 @@ public class QuestData {
     }
 
     public String getPlayerName() {
-        return playerName;
+        return player.getName();
     }
 
     public void setPlayerName(String playerName) {
         player.setName(playerName);
-        this.playerName = playerName;
     }
 
     public int getPlayerHealth() {
