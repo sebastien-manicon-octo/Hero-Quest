@@ -23,14 +23,7 @@ public class HeroQuest {
     }
 
     public static void itemReduceByUsage(QuestData questData) {
-        System.out.println(String.format("Using the item with kind '%s' and power %d", questData.getItemKind(), questData.getItemPower()));
-
-        questData.setItemPower(questData.getItemPower() / 2);
-
-        if (questData.getItemPower() == 0) {
-            questData.setItemKind("Junk");
-        }
-
+        questData.reduceItemByUsage();
     }
 
     public static void itemApplyEffectToPlayer(QuestData data) {
@@ -48,12 +41,7 @@ public class HeroQuest {
     }
 
     public static void itemRepair(QuestData questData) {
-        System.out.println("Using the repair skill to fix the item:");
-
-        int repairAmount = -5 + ((questData.getPlayerCraftingSkill() * 2) + 1);
-
-        questData.setItemPower(questData.getItemPower() + repairAmount);
-
-        System.out.println(String.format("Repaired the item by %d points. Item's Durability: %d", repairAmount, questData.getItemPower()));
+        questData.repairItem();
     }
+
 }

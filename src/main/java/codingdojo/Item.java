@@ -28,4 +28,19 @@ public class Item {
     public int getPower() {
         return power;
     }
+
+    void reduceByUsage() {
+        power /= 2;
+
+        if (power == 0) {
+            kind = "Junk";
+        }
+    }
+
+    int repair(Player player) {
+        int repairAmount = -5 + ((player.getCraftingSkill() * 2) + 1);
+
+        this.power = power + repairAmount;
+        return repairAmount;
+    }
 }

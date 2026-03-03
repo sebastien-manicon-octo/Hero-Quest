@@ -6,6 +6,20 @@ public class QuestData {
 
     private Item item = new Item();
 
+    void repairItem() {
+        System.out.println("Using the repair skill to fix the item:");
+
+        int repairAmount = item.repair(player);
+
+        System.out.println(String.format("Repaired the item by %d points. Item's Durability: %d", repairAmount, item.getPower()));
+    }
+
+    void reduceItemByUsage() {
+        System.out.println(String.format("Using the item with kind '%s' and power %d", item.getKind(), item.getPower()));
+
+        item.reduceByUsage();
+    }
+
     public String getPlayerName() {
         return playerName;
     }
