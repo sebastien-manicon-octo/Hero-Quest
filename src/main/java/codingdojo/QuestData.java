@@ -6,9 +6,8 @@ public class QuestData {
     private int playerStrength;
     private int playerMagic;
     private int playerCraftingSkill;
-    private String itemName;
-    private String itemKind;
-    private int itemPower;
+
+    private Item item = new Item();
 
     public String getPlayerName() {
         return playerName;
@@ -51,26 +50,26 @@ public class QuestData {
     }
 
     public String getItemName() {
-        return itemName;
+        return this.item.getName();
     }
 
     public void setItemName(String itemName) {
-        this.itemName = itemName;
+        this.item.setName(itemName);
     }
 
     public String getItemKind() {
-        return itemKind;
+        return item.getKind();
     }
 
     public void setItemKind(String itemKind) {
-        this.itemKind = itemKind;
+        this.item.setKind(itemKind);
     }
 
     public int getItemPower() {
-        return itemPower;
+        return item.getPower();
     }
 
     public void setItemPower(int itemPower) {
-        this.itemPower = itemPower;
+        this.item.setPower(itemPower);
     }
 }
