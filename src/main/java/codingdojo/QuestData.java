@@ -1,11 +1,8 @@
 package codingdojo;
 
 public class QuestData {
+    private Player player = new Player();
     private String playerName;
-    private int playerHealth;
-    private int playerStrength;
-    private int playerMagic;
-    private int playerCraftingSkill;
 
     private Item item = new Item();
 
@@ -14,39 +11,40 @@ public class QuestData {
     }
 
     public void setPlayerName(String playerName) {
+        player.setName(playerName);
         this.playerName = playerName;
     }
 
     public int getPlayerHealth() {
-        return playerHealth;
+        return player.getHealth();
     }
 
     public void setPlayerHealth(int playerHealth) {
-        this.playerHealth = playerHealth;
+        player.setHealth(playerHealth);
     }
 
     public int getPlayerStrength() {
-        return playerStrength;
+        return player.getStrength();
     }
 
     public void setPlayerStrength(int playerStrength) {
-        this.playerStrength = playerStrength;
+        player.setStrength(playerStrength);
     }
 
     public int getPlayerMagic() {
-        return playerMagic;
+        return player.getMagic();
     }
 
     public void setPlayerMagic(int playerMagic) {
-        this.playerMagic = playerMagic;
+        player.setMagic(playerMagic);
     }
 
     public int getPlayerCraftingSkill() {
-        return playerCraftingSkill;
+        return player.getCraftingSkill();
     }
 
     public void setPlayerCraftingSkill(int playerCraftingSkill) {
-        this.playerCraftingSkill = playerCraftingSkill;
+        player.setCraftingSkill(playerCraftingSkill);
     }
 
     public String getItemName() {
