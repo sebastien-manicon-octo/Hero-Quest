@@ -82,6 +82,21 @@ public class HeroQuestTest {
     }
 
     @Test
+    void itemApplyEffectToPlayerHealth() {
+        questData.setItemKind("Health");
+        HeroQuest.itemApplyEffectToPlayer(questData);
+        assertEquals(110, questData.getPlayerHealth());
+    }
+
+    @Test
+    void itemApplyEffectToPlayerMagic() {
+        questData.setItemKind("Magic");
+        HeroQuest.itemApplyEffectToPlayer(questData);
+        assertEquals(20, questData.getPlayerMagic());
+    }
+
+
+    @Test
     void itemRepair() {
         HeroQuest.itemRepair(questData);
         assertEquals(26, questData.getItemPower());
