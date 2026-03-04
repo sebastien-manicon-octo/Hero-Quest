@@ -31,8 +31,7 @@ public class HeroQuestTest {
 
     @Test
     void playerToString() {
-        var result = HeroQuest.playerToString(questData.getPlayerName(),
-                questData.getPlayerHealth(), questData.getPlayerStrength(), questData.getPlayerMagic(), questData.getPlayerCraftingSkill());
+        var result = player.toString();
 
         var expected = "Conan's Attributes:\nHealth: 100\nStrength: 20\nMagic: " +
                 "10\nCrafting " +
@@ -56,7 +55,7 @@ public class HeroQuestTest {
 
     @Test
     void itemToString() {
-        var result = HeroQuest.itemToString(questData.getItemName(), questData.getItemKind(), questData.getItemPower());
+        var result = item.toString();
         var expected = "Item: Amulet of Strength\nKind: Strength\nPower: 10\n";
         assertEquals(expected, result);
     }

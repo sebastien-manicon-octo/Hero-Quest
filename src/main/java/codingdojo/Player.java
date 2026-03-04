@@ -68,4 +68,11 @@ public class Player {
             // ignore unknown item kind
         }
     }
+
+    @Override
+    public String toString() {
+        return String.format("%s's Attributes:\nHealth: %d\nStrength: %d\nMagic: %d\nCrafting Skill: %d\n",
+                name, health, strength, magic, craftingSkill);
+
+    }
 }

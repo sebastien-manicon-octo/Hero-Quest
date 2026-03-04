@@ -43,4 +43,9 @@ public class Item {
         this.power = power + repairAmount;
         return repairAmount;
     }
+
+    @Override
+    public String toString() {
+        return String.format("Item: %s\nKind: %s\nPower: %d\n", name, kind, power);
+    }
 }
