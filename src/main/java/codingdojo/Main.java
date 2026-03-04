@@ -11,11 +11,7 @@ public class Main {
                 .craftingSkill(10)
                 .build();
 
-        Item item = new Item();
-        item.setName("Amulet of Strength");
-        item.setKind("Strength");
-        item.setPower(10);
-
+        Item item = new Item("Amulet of Strength", "Strength", 10);
         QuestData questData = new QuestData(player, item);
 
         String result = player.toString();

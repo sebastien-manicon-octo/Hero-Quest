@@ -22,10 +22,7 @@ public class HeroQuestTest {
                 .craftingSkill(10)
                 .build();
 
-        item = new Item();
-        item.setName("Amulet of Strength");
-        item.setKind("Strength");
-        item.setPower(10);
+        item = new Item("Amulet of Strength", "Strength", 10);
 
         questData = new QuestData(player, item);
     }
@@ -73,7 +70,9 @@ public class HeroQuestTest {
 
     @Test
     void itemReduceByUsageToJunk() {
-        item.setPower(1);
+        item = new Item("Amulet of Junk", "Junk", 1);
+        questData = new QuestData(player, item);
+
         questData.reduceItemByUsage();
         assertEquals(0, questData.getItemPower());
         assertEquals("Junk", questData.getItemKind());
@@ -87,21 +86,26 @@ public class HeroQuestTest {
 
     @Test
     void itemApplyEffectToPlayerJunk() {
-        item.setKind("Junk");
+        item = new Item("Amulet of Junk", "Junk", 10);
+        questData = new QuestData(player, item);
         questData.applyEffectToPlayer();
         assertEquals(20, questData.getPlayerStrength());
     }
 
     @Test
     void itemApplyEffectToPlayerHealth() {
-        item.setKind("Health");
+        item = new Item("Amulet of Health", "Health", 10);
+        questData = new QuestData(player, item);
+
         questData.applyEffectToPlayer();
         assertEquals(110, questData.getPlayerHealth());
     }
 
     @Test
     void itemApplyEffectToPlayerMagic() {
-        item.setKind("Magic");
+        item = new Item("Amulet of Magic", "Magic", 10);
+        questData = new QuestData(player, item);
+
         questData.applyEffectToPlayer();
         assertEquals(20, questData.getPlayerMagic());
     }

@@ -5,24 +5,18 @@ public class Item {
     private String kind;
     private int power;
 
-    public void setName(String itemName) {
-        this.name = itemName;
+    public Item(String name, String kind, int power) {
+        this.name = name;
+        this.kind = kind;
+        this.power = power;
     }
 
     public String getName() {
         return name;
     }
 
-    public void setKind(String itemKind) {
-        this.kind = itemKind;
-    }
-
     public String getKind() {
         return kind;
-    }
-
-    public void setPower(int itemPower) {
-        this.power = itemPower;
     }
 
     public int getPower() {
