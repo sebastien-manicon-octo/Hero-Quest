@@ -44,10 +44,6 @@ public class QuestData {
         return player.getName();
     }
 
-    public void setPlayerName(String playerName) {
-        player.setName(playerName);
-    }
-
     public int getPlayerHealth() {
         return player.getHealth();
     }
@@ -58,10 +54,6 @@ public class QuestData {
 
     public int getPlayerStrength() {
         return player.getStrength();
-    }
-
-    public void setPlayerStrength(int playerStrength) {
-        player.setStrength(playerStrength);
     }
 
     public int getPlayerMagic() {
@@ -80,15 +72,8 @@ public class QuestData {
         return item.getKind();
     }
 
-    public void setItemKind(String itemKind) {
-        this.item.setKind(itemKind);
-    }
-
     public int getItemPower() {
         return item.getPower();
     }
 
-    public void setItemPower(int itemPower) {
-        this.item.setPower(itemPower);
-    }
 }

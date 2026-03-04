@@ -8,17 +8,20 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 public class HeroQuestTest {
 
     private QuestData questData;
+    private Player player;
+    private Item item;
+
 
     @BeforeEach
     void SetUp() {
-        Player player = new Player();
+        player = new Player();
         player.setName("Conan");
         player.setHealth(100);
         player.setStrength(20);
         player.setMagic(10);
         player.setCraftingSkill(10);
 
-        Item item = new Item();
+        item = new Item();
         item.setName("Amulet of Strength");
         item.setKind("Strength");
         item.setPower(10);
@@ -40,7 +43,7 @@ public class HeroQuestTest {
 
     @Test
     void playerFallsDown() {
-        questData.setPlayerStrength(3);
+        player.setStrength(3);
         HeroQuest.playerFallsDown(questData);
         assertEquals(90, questData.getPlayerHealth());
     }
@@ -66,7 +69,7 @@ public class HeroQuestTest {
 
     @Test
     void itemReduceByUsageToJunk() {
-        questData.setItemPower(1);
+        item.setPower(1);
         HeroQuest.itemReduceByUsage(questData);
         assertEquals(0, questData.getItemPower());
         assertEquals("Junk", questData.getItemKind());
@@ -80,21 +83,21 @@ public class HeroQuestTest {
 
     @Test
     void itemApplyEffectToPlayerJunk() {
-        questData.setItemKind("Junk");
+        item.setKind("Junk");
         HeroQuest.itemApplyEffectToPlayer(questData);
         assertEquals(20, questData.getPlayerStrength());
     }
 
     @Test
     void itemApplyEffectToPlayerHealth() {
-        questData.setItemKind("Health");
+        item.setKind("Health");
         HeroQuest.itemApplyEffectToPlayer(questData);
         assertEquals(110, questData.getPlayerHealth());
     }
 
     @Test
     void itemApplyEffectToPlayerMagic() {
-        questData.setItemKind("Magic");
+        item.setKind("Magic");
         HeroQuest.itemApplyEffectToPlayer(questData);
         assertEquals(20, questData.getPlayerMagic());
     }
