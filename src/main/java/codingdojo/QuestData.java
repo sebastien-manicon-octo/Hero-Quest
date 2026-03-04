@@ -1,8 +1,8 @@
 package codingdojo;
 
 public class QuestData {
-    private Player player;
-    private Item item;
+    private final Player player;
+    private final Item item;
 
     public QuestData(Player player, Item item) {
         this.player = player;
@@ -10,7 +10,7 @@ public class QuestData {
     }
 
     void applyEffectToPlayer() {
-        System.out.println(String.format("Applying the effect of %s (%s):", getItemName(), getItemKind()));
+        System.out.printf("Applying the effect of %s (%s):%n", getItemName(), getItemKind());
 
         player.applyEffect(item);
     }
@@ -27,11 +27,11 @@ public class QuestData {
 
         int repairAmount = item.repair(player);
 
-        System.out.println(String.format("Repaired the item by %d points. Item's Durability: %d", repairAmount, item.getPower()));
+        System.out.printf("Repaired the item by %d points. Item's Durability: %d%n", repairAmount, item.getPower());
     }
 
     void reduceItemByUsage() {
-        System.out.println(String.format("Using the item with kind '%s' and power %d", item.getKind(), item.getPower()));
+        System.out.printf("Using the item with kind '%s' and power %d%n", item.getKind(), item.getPower());
 
         item.reduceByUsage();
     }
