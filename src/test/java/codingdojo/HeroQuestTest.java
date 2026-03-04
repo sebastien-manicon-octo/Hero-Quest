@@ -14,12 +14,13 @@ public class HeroQuestTest {
 
     @BeforeEach
     void SetUp() {
-        player = new Player();
-        player.setName("Conan");
-        player.setHealth(100);
-        player.setStrength(20);
-        player.setMagic(10);
-        player.setCraftingSkill(10);
+        player = Player.builder()
+                .name("Conan")
+                .health(100)
+                .strength(20)
+                .magic(10)
+                .craftingSkill(10)
+                .build();
 
         item = new Item();
         item.setName("Amulet of Strength");
@@ -42,7 +43,11 @@ public class HeroQuestTest {
 
     @Test
     void playerFallsDown() {
-        player.setStrength(3);
+        player = Player.copyBuilder(player)
+                .strength(3)
+                .build();
+
+        questData = new QuestData(player, item);
         questData.fallsDownPlayer();
         assertEquals(90, questData.getPlayerHealth());
     }

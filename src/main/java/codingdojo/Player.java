@@ -9,40 +9,41 @@ public class Player {
     private int magic;
     private int craftingSkill;
 
-    public void setName(String name) {
+    public static PlayerBuilder builder() {
+        return new PlayerBuilder();
+    }
+
+    public static PlayerBuilder copyBuilder(Player player) {
+        return new PlayerBuilder()
+                .name(player.name)
+                .health(player.health)
+                .strength(player.strength)
+                .magic(player.magic)
+                .craftingSkill(player.craftingSkill);
+    }
+
+    private Player(String name, int health, int strength, int magic, int craftingSkill) {
         this.name = name;
+        this.health = health;
+        this.strength = strength;
+        this.magic = magic;
+        this.craftingSkill = craftingSkill;
     }
 
     public String getName() {
         return name;
     }
 
-    public void setHealth(int health) {
-        this.health = health;
-    }
-
     public int getHealth() {
         return health;
-    }
-
-    public void setStrength(int strength) {
-        this.strength = strength;
     }
 
     public int getStrength() {
         return strength;
     }
 
-    public void setMagic(int magic) {
-        this.magic = magic;
-    }
-
     public int getMagic() {
         return magic;
-    }
-
-    public void setCraftingSkill(int craftingSkill) {
-        this.craftingSkill = craftingSkill;
     }
 
     public int getCraftingSkill() {
@@ -59,11 +60,11 @@ public class Player {
 
     void applyEffect(Item item) {
         if (Objects.equals(item.getKind(), "Health")) {
-            setHealth(getHealth() + item.getPower());
+            this.health += item.getPower();
         } else if (Objects.equals(item.getKind(), "Strength")) {
-            setStrength(getStrength() + item.getPower());
+            this.strength += item.getPower();
         } else if (Objects.equals(item.getKind(), "Magic")) {
-            setMagic(getMagic() + item.getPower());
+            this.magic += item.getPower();
         } else {
             // ignore unknown item kind
         }
@@ -74,5 +75,44 @@ public class Player {
         return String.format("%s's Attributes:\nHealth: %d\nStrength: %d\nMagic: %d\nCrafting Skill: %d\n",
                 name, health, strength, magic, craftingSkill);
 
+    }
+
+    public static class PlayerBuilder {
+        private String name = "";
+        private int health = 0;
+        private int strength = 0;
+        private int magic = 0;
+        private int craftingSkill;
+
+        private  PlayerBuilder() {}
+
+        public PlayerBuilder name(String name) {
+            this.name = name;
+            return this;
+        }
+
+        public PlayerBuilder health(int health) {
+            this.health = health;
+            return this;
+        }
+
+        public PlayerBuilder strength(int strength) {
+            this.strength = strength;
+            return this;
+        }
+
+        public PlayerBuilder magic(int magic) {
+            this.magic = magic;
+            return this;
+        }
+
+        public PlayerBuilder craftingSkill(int craftingSkill) {
+            this.craftingSkill = craftingSkill;
+            return this;
+        }
+
+        public Player build() {
+            return new Player(name, health, strength, magic, craftingSkill);
+        }
     }
 }

@@ -4,10 +4,6 @@ public class QuestData {
     private Player player;
     private Item item;
 
-    public QuestData() {
-        this(new Player(), new Item());
-    }
-
     public QuestData(Player player, Item item) {
         this.player = player;
         this.item = item;
@@ -40,16 +36,8 @@ public class QuestData {
         item.reduceByUsage();
     }
 
-    public String getPlayerName() {
-        return player.getName();
-    }
-
     public int getPlayerHealth() {
         return player.getHealth();
-    }
-
-    public void setPlayerHealth(int playerHealth) {
-        player.setHealth(playerHealth);
     }
 
     public int getPlayerStrength() {
@@ -58,10 +46,6 @@ public class QuestData {
 
     public int getPlayerMagic() {
         return player.getMagic();
-    }
-
-    public int getPlayerCraftingSkill() {
-        return player.getCraftingSkill();
     }
 
     public String getItemName() {

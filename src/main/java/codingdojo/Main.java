@@ -3,12 +3,13 @@ package codingdojo;
 public class Main {
 
     public static void main(String[] args) {
-        Player player = new Player();
-        player.setName("Conan");
-        player.setHealth(100);
-        player.setStrength(20);
-        player.setMagic(10);
-        player.setCraftingSkill(10);
+        Player player = Player.builder()
+                .name("Conan")
+                .health(100)
+                .strength(20)
+                .magic(10)
+                .craftingSkill(10)
+                .build();
 
         Item item = new Item();
         item.setName("Amulet of Strength");
