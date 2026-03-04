@@ -1,9 +1,5 @@
 package codingdojo;
 
-import static codingdojo.HeroQuest.itemApplyEffectToPlayer;
-import static codingdojo.HeroQuest.itemReduceByUsage;
-import static codingdojo.HeroQuest.itemRepair;
-
 public class Main {
 
     public static void main(String[] args) {
@@ -27,8 +23,8 @@ public class Main {
         result = item.toString();
         System.out.printf("Player found an item\n%s\n", result);
 
-        itemApplyEffectToPlayer(questData);
-        itemReduceByUsage(questData);
+        questData.applyEffectToPlayer();
+        questData.reduceItemByUsage();
 
         result = player.toString();
         System.out.printf("Player now\n%s\n", result);
@@ -37,7 +33,7 @@ public class Main {
         System.out.printf("Item now\n%s\n", result);
 
         System.out.printf("Player tries to repair item...\n");
-        itemRepair(questData);
+        questData.repairItem();
         result = item.toString();
         System.out.printf("Item now\n%s\n", result);
     }

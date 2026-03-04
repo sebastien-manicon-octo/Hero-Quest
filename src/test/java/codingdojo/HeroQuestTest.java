@@ -43,13 +43,13 @@ public class HeroQuestTest {
     @Test
     void playerFallsDown() {
         player.setStrength(3);
-        HeroQuest.playerFallsDown(questData);
+        questData.fallsDownPlayer();
         assertEquals(90, questData.getPlayerHealth());
     }
 
     @Test
     void playerFallsDownNoDamage() {
-        HeroQuest.playerFallsDown(questData);
+        questData.fallsDownPlayer();
         assertEquals(100, questData.getPlayerHealth());
     }
 
@@ -62,49 +62,49 @@ public class HeroQuestTest {
 
     @Test
     void itemReduceByUsage() {
-        HeroQuest.itemReduceByUsage(questData);
+        questData.reduceItemByUsage();
         assertEquals(5, questData.getItemPower());
     }
 
     @Test
     void itemReduceByUsageToJunk() {
         item.setPower(1);
-        HeroQuest.itemReduceByUsage(questData);
+        questData.reduceItemByUsage();
         assertEquals(0, questData.getItemPower());
         assertEquals("Junk", questData.getItemKind());
     }
 
     @Test
     void itemApplyEffectToPlayer() {
-        HeroQuest.itemApplyEffectToPlayer(questData);
+        questData.applyEffectToPlayer();
         assertEquals(30, questData.getPlayerStrength());
     }
 
     @Test
     void itemApplyEffectToPlayerJunk() {
         item.setKind("Junk");
-        HeroQuest.itemApplyEffectToPlayer(questData);
+        questData.applyEffectToPlayer();
         assertEquals(20, questData.getPlayerStrength());
     }
 
     @Test
     void itemApplyEffectToPlayerHealth() {
         item.setKind("Health");
-        HeroQuest.itemApplyEffectToPlayer(questData);
+        questData.applyEffectToPlayer();
         assertEquals(110, questData.getPlayerHealth());
     }
 
     @Test
     void itemApplyEffectToPlayerMagic() {
         item.setKind("Magic");
-        HeroQuest.itemApplyEffectToPlayer(questData);
+        questData.applyEffectToPlayer();
         assertEquals(20, questData.getPlayerMagic());
     }
 
 
     @Test
     void itemRepair() {
-        HeroQuest.itemRepair(questData);
+        questData.repairItem();
         assertEquals(26, questData.getItemPower());
     }
 }
