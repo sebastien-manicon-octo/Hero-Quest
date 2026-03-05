@@ -2,10 +2,10 @@ package codingdojo;
 
 public class Item {
     private String name;
-    private String kind;
+    private ItemEnum kind;
     private int power;
 
-    public Item(String name, String kind, int power) {
+    public Item(String name, ItemEnum kind, int power) {
         this.name = name;
         this.kind = kind;
         this.power = power;
@@ -15,7 +15,7 @@ public class Item {
         return name;
     }
 
-    public String getKind() {
+    public ItemEnum getKind() {
         return kind;
     }
 
@@ -27,7 +27,7 @@ public class Item {
         power /= 2;
 
         if (power == 0) {
-            kind = "Junk";
+            kind = ItemEnum.Junk;
         }
     }
 

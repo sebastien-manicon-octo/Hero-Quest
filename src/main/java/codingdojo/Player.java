@@ -59,11 +59,11 @@ public class Player {
     }
 
     void applyEffect(Item item) {
-        if (Objects.equals(item.getKind(), "Health")) {
+        if (Objects.equals(item.getKind(), ItemEnum.Health)) {
             this.health += item.getPower();
-        } else if (Objects.equals(item.getKind(), "Strength")) {
+        } else if (Objects.equals(item.getKind(), ItemEnum.Strength)) {
             this.strength += item.getPower();
-        } else if (Objects.equals(item.getKind(), "Magic")) {
+        } else if (Objects.equals(item.getKind(), ItemEnum.Magic)) {
             this.magic += item.getPower();
         } else {
             // ignore unknown item kind

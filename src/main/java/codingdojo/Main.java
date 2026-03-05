@@ -1,5 +1,7 @@
 package codingdojo;
 
+import static codingdojo.ItemEnum.*;
+
 public class Main {
 
     public static void main(String[] args) {
@@ -11,7 +13,7 @@ public class Main {
                 .craftingSkill(10)
                 .build();
 
-        Item item = new Item("Amulet of Strength", "Strength", 10);
+        Item item = new Item("Amulet of Strength", Strength, 10);
         QuestData questData = new QuestData(player, item);
 
         String result = player.toString();

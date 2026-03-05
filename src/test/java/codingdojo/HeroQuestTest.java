@@ -3,6 +3,7 @@ package codingdojo;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import static codingdojo.ItemEnum.*;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class HeroQuestTest {
@@ -36,7 +37,7 @@ public class HeroQuestTest {
                 .strength(3)
                 .build();
 
-        Item item = new Item("Amulet of Strength", "Strength", 10);
+        Item item = new Item("Amulet of Strength", Strength, 10);
         QuestData questData = new QuestData(player, item);
         questData.fallsDownPlayer();
         assertEquals(90, questData.getPlayerHealth());
@@ -44,7 +45,7 @@ public class HeroQuestTest {
 
     @Test
     void playerFallsDownNoDamage() {
-        Item item = new Item("Amulet of Strength", "Strength", 10);
+        Item item = new Item("Amulet of Strength", Strength, 10);
         QuestData questData = new QuestData(player, item);
         questData.fallsDownPlayer();
         assertEquals(100, questData.getPlayerHealth());
@@ -52,7 +53,7 @@ public class HeroQuestTest {
 
     @Test
     void itemToString() {
-        Item item = new Item("Amulet of Strength", "Strength", 10);
+        Item item = new Item("Amulet of Strength", Strength, 10);
         var result = item.toString();
         var expected = "Item: Amulet of Strength\nKind: Strength\nPower: 10\n";
         assertEquals(expected, result);
@@ -60,7 +61,7 @@ public class HeroQuestTest {
 
     @Test
     void itemReduceByUsage() {
-        Item item = new Item("Amulet of Strength", "Strength", 10);
+        Item item = new Item("Amulet of Strength", Strength, 10);
         QuestData questData = new QuestData(player, item);
 
         questData.reduceItemByUsage();
@@ -69,18 +70,17 @@ public class HeroQuestTest {
 
     @Test
     void itemReduceByUsageToJunk() {
-        Item item = new Item("Amulet of Strength", "Strength", 10);
-        item = new Item("Amulet of Junk", "Junk", 1);
+        Item item = new Item("Amulet of Junk", Junk, 1);
         QuestData questData = new QuestData(player, item);
 
         questData.reduceItemByUsage();
         assertEquals(0, questData.getItemPower());
-        assertEquals("Junk", questData.getItemKind());
+        assertEquals(Junk, questData.getItemKind());
     }
 
     @Test
     void itemApplyEffectToPlayer() {
-        Item item = new Item("Amulet of Strength", "Strength", 10);
+        Item item = new Item("Amulet of Strength", Strength, 10);
         QuestData questData = new QuestData(player, item);
 
         questData.applyEffectToPlayer();
@@ -89,7 +89,7 @@ public class HeroQuestTest {
 
     @Test
     void itemApplyEffectToPlayerJunk() {
-        Item item = new Item("Amulet of Junk", "Junk", 10);
+        Item item = new Item("Amulet of Junk", Junk, 10);
         QuestData questData = new QuestData(player, item);
         questData.applyEffectToPlayer();
         assertEquals(20, questData.getPlayerStrength());
@@ -97,7 +97,7 @@ public class HeroQuestTest {
 
     @Test
     void itemApplyEffectToPlayerHealth() {
-        Item item = new Item("Amulet of Health", "Health", 10);
+        Item item = new Item("Amulet of Health", Health, 10);
         QuestData questData = new QuestData(player, item);
 
         questData.applyEffectToPlayer();
@@ -106,7 +106,7 @@ public class HeroQuestTest {
 
     @Test
     void itemApplyEffectToPlayerMagic() {
-        Item item = new Item("Amulet of Magic", "Magic", 10);
+        Item item = new Item("Amulet of Magic", Magic, 10);
         QuestData questData = new QuestData(player, item);
 
         questData.applyEffectToPlayer();
@@ -116,7 +116,7 @@ public class HeroQuestTest {
 
     @Test
     void itemRepair() {
-        Item item = new Item("Amulet of Strength", "Strength", 10);
+        Item item = new Item("Amulet of Strength", Strength, 10);
         QuestData questData = new QuestData(player, item);
 
         questData.repairItem();

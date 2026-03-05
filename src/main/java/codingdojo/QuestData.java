@@ -52,7 +52,7 @@ public class QuestData {
         return this.item.getName();
     }
 
-    public String getItemKind() {
+    public ItemEnum getItemKind() {
         return item.getKind();
     }
 
