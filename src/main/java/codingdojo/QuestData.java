@@ -12,7 +12,7 @@ public class QuestData {
     void applyEffectToPlayer() {
         System.out.printf("Applying the effect of %s (%s):%n", getItemName(), getItemKind());
 
-        player.applyEffect(item);
+        item.applyEffect(player);
     }
 
     void fallsDownPlayer() {

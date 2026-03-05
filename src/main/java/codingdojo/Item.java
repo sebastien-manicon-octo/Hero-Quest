@@ -1,5 +1,7 @@
 package codingdojo;
 
+import java.util.Objects;
+
 public class Item {
     private String name;
     private ItemEnum kind;
@@ -42,4 +44,9 @@ public class Item {
     public String toString() {
         return String.format("Item: %s\nKind: %s\nPower: %d\n", name, kind, power);
     }
+
+    void applyEffect(Player player) {
+        kind.applyEffect(player, power);
+    }
+
 }
